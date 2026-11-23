@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "column_cut": 1,
+    "row_cut": 0,
+    "original_seam": 27,
+    "best_seam": 0
+  }
+}
