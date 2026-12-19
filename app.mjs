@@ -11,12 +11,15 @@ export function analyze({tile}) {
     (sum,value,x) => sum + Math.abs(value - tile[(y+height-1)%height][x]),0));
   const best = values => values.reduce((index, value, i) => value < values[index] ? i : index, 0);
   const column = best(columns), row = best(rows);
-  return {column_cut:column, row_cut:row, original_seam:columns[0]+rows[0], best_seam:columns[column]+rows[row]};
+  const original = columns[0] + rows[0];
+  const bestScore = columns[column] + rows[row];
+  const improvement_percent = original ? Number((100 * (original - bestScore) / original).toFixed(2)) : 0;
+  return {improvement_percent, column_cut:column, row_cut:row, original_seam:original, best_seam:bestScore};
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
